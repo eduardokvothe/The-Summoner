@@ -96,7 +96,7 @@ public class TheSummonerMod implements ModInitializer {
                             profile.getDemonMaxHealth(),
                             status
                     );
-                    player.displayClientMessage(Component.literal(hud), true);
+                    player.sendOverlayMessage(Component.literal(hud));
                 }
             }
         });

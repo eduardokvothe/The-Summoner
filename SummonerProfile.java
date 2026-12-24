@@ -1,6 +1,5 @@
 package com.thesummoner.data;
 
-import org.jetbrains.annotations.Nullable;
 
 import java.util.UUID;
 
@@ -18,7 +17,6 @@ public class SummonerProfile {
     private float demonMaxHealth = 24.0F;
     private boolean infused = true;
 
-    @Nullable
     private transient UUID activeDemonEntityUuid;
 
     public int getFulfilmentLevel() {
@@ -114,12 +112,11 @@ public class SummonerProfile {
         this.infused = infused;
     }
 
-    @Nullable
     public UUID getActiveDemonEntityUuid() {
         return activeDemonEntityUuid;
     }
 
-    public void setActiveDemonEntityUuid(@Nullable UUID activeDemonEntityUuid) {
+    public void setActiveDemonEntityUuid(UUID activeDemonEntityUuid) {
         this.activeDemonEntityUuid = activeDemonEntityUuid;
     }
 }

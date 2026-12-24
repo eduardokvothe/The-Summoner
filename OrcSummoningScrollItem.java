@@ -61,7 +61,7 @@ public class OrcSummoningScrollItem extends Item {
         serverLevel.playSound(null, serverPlayer.blockPosition(), SoundEvents.ENCHANTMENT_TABLE_USE, SoundSource.PLAYERS, 1.0F, 0.85F);
 
         serverPlayer.sendSystemMessage(Component.literal(
-                "§5"Di rah go mai lo fa lo go rah lo..." §aUm orbe azul irrompe e uma §6Salamandra (Classe 2) §avincula-se à sua alma!"
+                "§5\"Di rah go mai lo fa lo go rah lo...\" §aUm orbe azul irrompe e uma §6Salamandra (Classe 2) §avincula-se à sua alma!"
         ));
 
         if (!serverPlayer.getAbilities().instabuild) {
@@ -94,7 +94,7 @@ public class OrcSummoningScrollItem extends Item {
         float healthRatio = wildSalamander.getHealth() / wildSalamander.getMaxHealth();
         double captureChance = Math.min(0.95D, Math.max(0.35D, 1.15D - healthRatio));
 
-        if (serverLevel.random.nextDouble() <= captureChance) {
+        if (serverLevel.getRandom().nextDouble() <= captureChance) {
             wildSalamander.setOwner(serverPlayer);
             wildSalamander.setCustomName(Component.literal("§6Ignatius"));
             wildSalamander.setCustomNameVisible(true);
