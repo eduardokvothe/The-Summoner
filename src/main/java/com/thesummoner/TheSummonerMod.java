@@ -66,19 +66,16 @@ public class TheSummonerMod implements ModInitializer {
                     continue;
                 }
 
-                // Regenera Mana a partir do demônio vinculado (Cap. 24: "Your demons are the source of all your mana")
                 int maxMana = profile.getMaxMana();
                 if (profile.getMana() < maxMana) {
                     int regen = profile.isInfused() ? 3 : 2;
                     profile.setMana(Math.min(maxMana, profile.getMana() + regen));
                 }
 
-                // Se o demônio estiver Infuso dentro do Invocador, ele descansa e cura (Cap. 24)
                 if (profile.isInfused() && profile.getDemonHealth() < profile.getDemonMaxHealth()) {
                     profile.setDemonHealth(Math.min(profile.getDemonMaxHealth(), profile.getDemonHealth() + 1.5F));
                 }
 
-                // Sincroniza vida do demônio ativo no mundo
                 if (!profile.isInfused() && profile.getActiveDemonEntityUuid() != null) {
                     Entity active = ((ServerLevel) player.level()).getEntity(profile.getActiveDemonEntityUuid());
                     if (active instanceof SalamanderEntity demon && demon.isAlive()) {
@@ -86,7 +83,6 @@ public class TheSummonerMod implements ModInitializer {
                     }
                 }
 
-                // Exibe HUD na Action Bar quando segurando um item de Invocador
                 if (ModItems.isSummonerItem(player.getMainHandItem()) || ModItems.isSummonerItem(player.getOffhandItem())) {
                     String status = profile.isInfused() ? "Infuso (Descansando)" : "Invocado";
                     String hud = String.format(
@@ -105,6 +101,6 @@ public class TheSummonerMod implements ModInitializer {
             }
         });
 
-        LOGGER.info("The Summoner v0.2.0 (The Novice Edition) inicializado com sucesso!");
+        LOGGER.info("The Summoner v0.2.1 (The Novice Edition) inicializado com sucesso!");
     }
 }

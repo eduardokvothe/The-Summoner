@@ -28,7 +28,6 @@ public class ModEntities {
                     .build(SALAMANDER_KEY)
     );
 
-    // Mantido para compatibilidade com comandos /summon the_summoner:imp_demon da v0.1
     public static final Identifier IMP_DEMON_ID =
             Identifier.fromNamespaceAndPath(TheSummonerMod.MOD_ID, "imp_demon");
 

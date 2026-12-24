@@ -27,10 +27,6 @@ import org.jetbrains.annotations.Nullable;
 import java.util.EnumSet;
 import java.util.UUID;
 
-/**
- * Salamandra (Classe 2) — inspirada no Ignatius de Fletcher (Cap. 9, 12, 13, 29, 32).
- * Corpo ágil tamanho furão, pele bordô, olhos âmbar e sopro de fogo.
- */
 public class SalamanderEntity extends PathfinderMob {
 
     @Nullable
